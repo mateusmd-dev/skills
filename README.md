@@ -15,7 +15,7 @@ designed to be imported into most harnesses.
 | `python-code-rules` | Python code generation and linting rules   | ready  |
 | `sphinx-doc`        | Writing Python documentation with Sphinx   | draft  |
 | `rust-code-rules`   | Rust code generation and linting rules     | draft  |
-| `markdown-docs`     | Writing and formatting Markdown docs       | draft  |
+| `markdown-docs`     | Writing and formatting Markdown docs       | ready  |
 
 ---
 
