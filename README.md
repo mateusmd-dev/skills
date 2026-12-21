@@ -21,17 +21,28 @@ designed to be imported into most harnesses.
 
 ## My Rules
 
-- Each skill lives in its own directory, grouped by domain.
+- All skills live under the `skills/` directory, one directory per skill,
+  following the layout harnesses expect (e.g. Claude Code's `.claude/skills/`).
 - **One skill per directory.** A directory containing a `SKILL.md` is a single
   skill.
-- **The skill ID is the leaf directory name** (lowercase kebab-case). Grouping
-  folders are organizational only and are not part of the ID.
+- **The skill ID is the directory name** (lowercase kebab-case).
 - **IDs must be unique across the repository.** Harnesses resolve skills by ID,
-  so `python/code-rules` and `rust/code-rules` would collide. So I used prefix
-  leaf names where needed.
+  so use prefix leaf names where needed (e.g. `python-code-rules` vs.
+  `rust-code-rules`).
 - Inside a skill directory, `SKILL.md` is required. Optional `references/`,
   `scripts/`, and `assets/` subdirectories hold supporting files that agents
   load on demand.
+
+## Installation
+
+Copy or symlink the skill directories into your harness's skills location,
+for example `~/.claude/skills/` for Claude Code, or install them from this
+repository with
+[`npx skills`](https://github.com/vercel-labs/skills):
+
+```bash
+npx skills add mateusmd-dev/skills
+```
 
 ## Skill format
 

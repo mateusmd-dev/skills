@@ -24,15 +24,15 @@ authoring and editing skill directories: a `SKILL.md` file plus optional
 - The Markdown body holds the instructions. Keep each `SKILL.md` under 500 lines
   and ~5,000 tokens; move detailed material into `references/` files with
   explicit "load when…" triggers (progressive disclosure).
-- The **leaf directory name is the skill ID**: lowercase kebab-case, 1–64
-  characters, no leading/trailing/consecutive hyphens. Grouping folders
-  (`python/`, `rust/`, `markdown/`) are organizational only and are not part of
-  the ID.
+- All skills live directly under `skills/` (the layout harnesses expect);
+  there are no grouping folders.
+- The **directory name is the skill ID**: lowercase kebab-case, 1–64
+  characters, no leading/trailing/consecutive hyphens.
 - **IDs must be unique across the whole repository** (harnesses resolve skills
-  by ID, so colliding leaf names silently override each other). Prefix leaf
-  names when two domains would otherwise clash.
+  by ID, so colliding leaf names silently override each other). Prefix names
+  when two domains would otherwise clash.
 - Required frontmatter in every `SKILL.md`:
-  - `name`: must match the leaf directory name exactly.
+  - `name`: must match the directory name exactly.
   - `description`: states what the skill does **and when to use it**, including
     keywords that help agents recognize relevant tasks. Skills without a
     description are never advertised to models.
@@ -41,7 +41,7 @@ authoring and editing skill directories: a `SKILL.md` file plus optional
 
 ## Adding a new skill
 
-1. Create `<group>/<skill-id>/SKILL.md` with valid frontmatter (`name` matching
+1. Create `skills/<skill-id>/SKILL.md` with valid frontmatter (`name` matching
    the directory, a description stating what the skill does and when to use it).
 2. Draft the instructions grounded in real expertise — extract patterns from
    actual tasks and project artifacts, not generic advice (see
@@ -80,7 +80,7 @@ Follow the
 Validate a skill directory against the specification with:
 
 ```bash
-skills-ref validate ./python/python-code-rules
+skills-ref validate ./skills/python-code-rules
 ```
 
 ## Living document
