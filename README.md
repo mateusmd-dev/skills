@@ -16,6 +16,7 @@ designed to be imported into most harnesses.
 | `sphinx-doc`        | Writing Python documentation with Sphinx   | ready  |
 | `rust-code-rules`   | Rust code generation and linting rules     | ready  |
 | `markdown-docs`     | Writing and formatting Markdown docs       | ready  |
+| `agents-md`         | Writing and maintaining AGENTS.md files    | ready  |
 
 ---
 

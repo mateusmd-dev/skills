@@ -15,7 +15,8 @@ authoring and editing skill directories: a `SKILL.md` file plus optional
 ## Core principles
 
 **Less is more. The simplest solution is the best solution.**
-**NEVER** push to `main`. **NEVER** force push.
+**NEVER** push to `main` and **NEVER** force push. **NEVER** commit changes
+unless the user asks for you to edit and commit explicited.
 
 ## Structural rules
 
