@@ -135,11 +135,11 @@ reusability; avoid premature generalization.
 
 - Accept flexible references for immutable data:
 
-  | Use | Instead of |
-  | --- | --- |
-  | `&T` | `&Box<T>` |
-  | `&[T]` | `&Vec<T>` |
-  | `&str` | `&String` |
+  | Use          | Instead of   |
+  | ------------ | ------------ |
+  | `&T`         | `&Box<T>`    |
+  | `&[T]`       | `&Vec<T>`    |
+  | `&str`       | `&String`    |
   | `Option<&T>` | `&Option<T>` |
 
 - Library code: return iterators (`impl Iterator` or a concrete type) instead
@@ -185,7 +185,8 @@ reusability; avoid premature generalization.
     map key, implement `Hash` + `Eq` (plus `Ord` if totally ordered).
   - `len()` must come with `is_empty()` (Clippy `len_without_is_empty`).
   - "Options" structs (all-public fields used as a config bag) implement
-    `Default` so callers can write `Config { retries: 3, ..Default::default() }`.
+    `Default` so callers can write
+    `Config { retries: 3, ..Default::default() }`.
 - Pair important `From` impls with explicit constructors (`new()`,
   `from_foo()`).
 
