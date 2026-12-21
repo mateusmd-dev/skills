@@ -13,7 +13,7 @@ designed to be imported into most harnesses.
 | ID                  | Description                                | Status |
 | ------------------- | ------------------------------------------ | ------ |
 | `python-code-rules` | Python code generation and linting rules   | ready  |
-| `sphinx-doc`        | Writing Python documentation with Sphinx   | draft  |
+| `sphinx-doc`        | Writing Python documentation with Sphinx   | ready  |
 | `rust-code-rules`   | Rust code generation and linting rules     | draft  |
 | `markdown-docs`     | Writing and formatting Markdown docs       | ready  |
 
