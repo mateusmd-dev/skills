@@ -2,9 +2,9 @@
 name: markdown-docs
 description: >
   Formatting rules for Markdown documentation: 80-character line limit with
-  atomic-word wrapping, aligned tables, indented list continuations, and no
-  trailing whitespace. Use when writing, editing, or reformatting Markdown
-  files, docs, READMEs, or skill files.
+  atomic-word wrapping, aligned tables, indented list continuations, no
+  trailing whitespace, and no em dashes. Use when writing, editing, or
+  reformatting Markdown files, docs, READMEs, or skill files.
 ---
 
 # Markdown Docs
@@ -43,7 +43,7 @@ Exempt from this rule:
 Headings are NOT exempt. Rewrite a heading that is too long for one line;
 do not wrap or split it.
 
-Bad — the word "practice" is cut mid-word to keep the line short:
+Bad: the word "practice" is cut mid-word to keep the line short:
 
 ```markdown
 The checker script flags any line that exceeds the limit unless the line
@@ -51,7 +51,7 @@ contains one long unbreakable token, so the exception is overflow in prac
 tice. and not a bug.
 ```
 
-Good — the whole word moves to the next line instead:
+Good: the whole word moves to the next line instead:
 
 ```markdown
 The checker script flags any line that exceeds the limit unless the line
@@ -109,13 +109,29 @@ Bad:
 violation and exits nonzero when any line is too long.
 ```
 
-## Rule 4: No trailing whitespace
+## Rule 4: No trailing whitespace and no em dashes
 
 Never end a line with spaces or tabs. Trailing whitespace is invisible,
 noisy in diffs, and a common leftover from re-wrapping lines.
 
 If a line genuinely needs a hard break, end it with a backslash `\`
 instead of the two-trailing-spaces idiom.
+
+Never use an em dash (U+2014). Replace it with the punctuation the clause
+needs: a colon, a comma, a semicolon, or a new sentence. Fenced code blocks
+are exempt: code is content, not prose.
+
+Bad:
+
+```markdown
+The tool — which scans files — exits nonzero.
+```
+
+Good:
+
+```markdown
+The tool, which scans files, exits nonzero.
+```
 
 ## Validation loop
 
@@ -134,7 +150,8 @@ instead of the two-trailing-spaces idiom.
 frontmatter, and table rows, and flags a line over 80 characters only
 when no atomic word on the line is longer than 80 characters itself.
 `check_structure.py` enforces Rules 2 and 3 (table alignment and list
-indents); `check_whitespace.py` enforces Rule 4.
+indents); `check_whitespace.py` enforces Rule 4 (trailing whitespace and
+em dashes, skipping fenced code blocks).
 
 ## Gotchas
 
@@ -149,3 +166,5 @@ indents); `check_whitespace.py` enforces Rule 4.
   it.
 - A non-blank line directly under a list item is a continuation: indent it
   to the item's text column, or separate it with a blank line.
+- Don't substitute `--` or an en dash (U+2013) for the banned em dash;
+  use the punctuation the clause needs.
