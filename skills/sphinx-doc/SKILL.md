@@ -19,7 +19,7 @@ then build and fix every warning until the output is clean.
 - **Never modify Python source code.** This skill only writes documentation
   (`docs/`, `conf.py`, `.rst` files). Missing or poor docstrings are
   reported to the user, never fixed in place (see "Docstring gate").
-- **Document only the project's own code** — the modules the user points at
+- **Document only the project's own code**: the modules the user points at
   or names. Never document third-party or installed dependencies.
 - **The docstring gate is blocking.** If the public API lacks adequate
   docstrings, report the gaps and stop; do not write docs around them
@@ -38,7 +38,7 @@ then build and fix every warning until the output is clean.
 
 ## 1. Read the source
 
-- Read every module the user points at, in full — not just its docstrings.
+- Read every module the user points at, in full, not just its docstrings.
   If the user asked for docs for "the project" without naming modules,
   cover the top-level package's public modules.
 - Map the public API: modules, classes, functions, methods, exceptions,
@@ -85,7 +85,7 @@ docs/
   index.rst
 ```
 
-`conf.py` defaults — take `project` and `copyright` from `pyproject.toml`
+`conf.py` defaults: take `project` and `copyright` from `pyproject.toml`
 or the package metadata:
 
 ```python
@@ -100,7 +100,7 @@ exclude_patterns = ["_build"]
 ```
 
 Keep the template minimal: do not add themes, options, or extensions the
-project does not need. Napoleon must be enabled — without it, Google-style
+project does not need. Napoleon must be enabled: without it, Google-style
 docstrings render as plain text.
 
 `index.rst` gets a toctree listing every page you write:
@@ -193,7 +193,7 @@ Tell the user:
 
 - Which pages were written or changed.
 - The build command and the output location (`docs/_build/html/`).
-- Anything skipped, waived, or left for the user — including docstring
+- Anything skipped, waived, or left for the user, including docstring
   gaps that were found and waived.
 
 ## Gotchas
@@ -208,7 +208,7 @@ Tell the user:
   `-W`.
 - Every page must be in a toctree; an orphan page is a warning, and with
   `-W` it is a build failure.
-- Never duplicate docstring content into RST prose — autodoc renders it,
+- Never duplicate docstring content into RST prose; autodoc renders it,
   and duplicated text drifts on the next source edit.
 - Do not document private (`_`-prefixed) objects or third-party packages;
   the audience is users of this project's public API.

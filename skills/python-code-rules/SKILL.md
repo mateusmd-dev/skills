@@ -81,7 +81,7 @@ For projects without a `pyproject.toml`, write the same settings to
 - Classes: `PascalCase` (`class RobotBuilder:`). Internal classes may carry a
   `_` prefix.
 - Exceptions: names end in `Error` (`class ParseError(Exception):`). Never
-  subclass `Exception` directly — subclass a builtin exception instead.
+  subclass `Exception` directly; subclass a builtin exception instead.
 - Functions and methods: `lowercase_with_underscores` (`def send_mail(...)`).
   Non-public ones get a `_` prefix.
 - Variables: `lowercase_with_underscores`; non-public get a `_` prefix.
@@ -115,7 +115,7 @@ For projects without a `pyproject.toml`, write the same settings to
 - Use double quotes for strings (the ruff format default) and stay consistent
   within a file.
 - Comments: complete sentences, capitalized, one space after `#`.
-- Never comment out dead code — delete it; version control remembers.
+- Never comment out dead code: delete it; version control remembers.
 
 ## Imports
 
@@ -131,7 +131,7 @@ For projects without a `pyproject.toml`, write the same settings to
 
 ## Expressions and control flow
 
-- Use f-strings: `f"{name} has {count} items"` — never `%` or `.format()`.
+- Use f-strings: `f"{name} has {count} items"`; never `%` or `.format()`.
 - Compare to `None` with `is` / `is not`, never `==`.
 - Never compare booleans explicitly: `if found:` not `if found == True:`.
 - Use truthiness for emptiness of str/list/dict/set (`if not items:`), but be
@@ -146,8 +146,8 @@ For projects without a `pyproject.toml`, write the same settings to
   `x = a if cond else b`.
 - Chained comparisons are allowed: `if 0 < x < 100:`.
 - `while True:` loops must have an obvious break condition.
-- Use context managers for anything needing cleanup — files, locks, sessions:
-  `with open(path) as f:`.
+- Use context managers for anything needing cleanup: files, locks,
+  sessions (`with open(path) as f:`).
 - Use `pathlib.Path` instead of `os.path` for filesystem paths.
 - Use `logging` instead of `print` in libraries and modules; `print` is fine
   in scripts. Logging uses lazy %-formatting: `logger.info("Loaded %d", n)`.
@@ -162,7 +162,7 @@ For projects without a `pyproject.toml`, write the same settings to
 - Never swallow exceptions silently (`except: pass` is forbidden); if an
   exception must be ignored, comment why.
 - Do not use exceptions for control flow inside hot loops.
-- `assert` is for internal invariants only — never validate external input or
+- `assert` is for internal invariants only; never validate external input or
   user data with it (it is stripped under `python -O`).
 
 ## Docstrings (Google format)
@@ -202,14 +202,14 @@ For projects without a `pyproject.toml`, write the same settings to
   - Omit empty sections; never document `self` or `cls`.
 - Overrides: add a docstring only when behavior differs from the parent.
 - Module docstring: first thing in the file, describing what the module does.
-- TODO comments: `TODO` in all caps followed by a colon and an explanation —
-  `# TODO: cache results between calls.` — optionally with an owner:
+- TODO comments: `TODO` in all caps followed by a colon and an explanation
+  (`# TODO: cache results between calls.`), optionally with an owner:
   `# TODO(alice): rewrite this.`
 
 ## Typing
 
 - Annotate every function signature: all parameters and the return type.
-- Use modern syntax: `list[str]`, `dict[str, int]`, `str | None` — never
+- Use modern syntax: `list[str]`, `dict[str, int]`, `str | None`; never
   `List`, `Optional`, or `Union` from `typing` for these.
 - Prefer precise types; avoid `Any` unless interfacing with untyped code.
 - Use `@dataclass` for classes that mostly hold data.
@@ -249,7 +249,7 @@ For projects without a `pyproject.toml`, write the same settings to
   `ruff check`. The config ignores COM812/ISC001 because the formatter and
   linter would otherwise fight over trailing commas and implicit string
   concatenation.
-- Don't hand-fix E501 by splitting long lines arbitrarily — restructure the
+- Don't hand-fix E501 by splitting long lines arbitrarily: restructure the
   call or extract a variable; `ruff format` handles most wrapping.
 - The `convention = "google"` setting already disables the conflicting
   D203/D213 docstring rules; do not re-enable them.

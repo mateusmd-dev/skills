@@ -8,7 +8,7 @@ To understand the project's scope, read the [README](README.md) file.
 ## Project overview
 
 This repository is a personal library of [Agent Skills](https://agentskills.io).
-There is no build system, test suite, or application code — work consists of
+There is no build system, test suite, or application code; work consists of
 authoring and editing skill directories: a `SKILL.md` file plus optional
 `references/`, `scripts/`, and `assets/` subdirectories.
 
@@ -44,7 +44,7 @@ unless the user asks for you to edit and commit explicited.
 
 1. Create `skills/<skill-id>/SKILL.md` with valid frontmatter (`name` matching
    the directory, a description stating what the skill does and when to use it).
-2. Draft the instructions grounded in real expertise — extract patterns from
+2. Draft the instructions grounded in real expertise: extract patterns from
    actual tasks and project artifacts, not generic advice (see
    [best practices](https://agentskills.io/skill-creation/best-practices)).
 3. Run the skill against real tasks and feed corrections back into it.

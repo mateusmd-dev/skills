@@ -106,7 +106,7 @@ reusability; avoid premature generalization.
   use foo::{Foo, bar::Bar}; // bad: `::` inside the braces
   ```
 
-  rustfmt cannot enforce this on stable (see Gotchas) — apply it manually.
+  rustfmt cannot enforce this on stable (see Gotchas); apply it manually.
 - Import traits inside the function body that uses them, unless the trait's
   methods are used throughout the file.
 - Call functions from other modules with a qualified path: `use std::mem;`
@@ -121,7 +121,7 @@ reusability; avoid premature generalization.
   `_` separators (`0xdead_beef`; Clippy `unreadable_literal` is in pedantic).
 - Let rustfmt handle wrapping and alignment; don't hand-format.
 - `#[rustfmt::skip]` only for manual alignment (aligned similar lines, matrix
-  construction) or generated code — NEVER to preserve personal style.
+  construction) or generated code; NEVER to preserve personal style.
 
 ## Ownership and borrowing
 
@@ -155,7 +155,7 @@ reusability; avoid premature generalization.
   - `Result` for recoverable failures where callers need context to recover
     (I/O, network). Give errors a descriptive type; implement `Copy` on error
     types when possible.
-  - `panic!` only for bugs and violated invariants — conditions a correct
+  - `panic!` only for bugs and violated invariants: conditions a correct
     program never reaches. Never for expected runtime failures.
 - NEVER call `.unwrap()`. Use pattern matching (`if let Some(v) = x`, `match`)
   so the compiler proves the value exists, or `.expect("reason")` when the
@@ -215,7 +215,7 @@ reusability; avoid premature generalization.
 - Add explicit types where inference is opaque: `.into()`/`.parse()` calls,
   results of complex iterator chains. Annotate variable declarations rather
   than using turbofish.
-- Avoid long combinator chains; never build one in a `for` header — assign it
+- Avoid long combinator chains; never build one in a `for` header. Assign it
   to a named variable first. Avoid `Iterator::for_each`; a `for` loop is
   usually clearer.
 
@@ -227,7 +227,7 @@ reusability; avoid premature generalization.
 - Always document panic cases for functions that may panic on malformed input.
 - `unsafe` functions and traits must document their invariants in a
   `# Safety` section.
-- Don't restate the signature or explain language basics — a doc comment that
+- Don't restate the signature or explain language basics: a doc comment that
   only paraphrases the name ("Removes an element." on `remove_element()`) is
   worse than none. Self-explanatory enum variants may omit docs.
 - Document lifetimes only when they encode a contract the signature doesn't
@@ -242,7 +242,7 @@ reusability; avoid premature generalization.
 - Mark public enums `#[non_exhaustive]` when variants may be added later
   (forces `_` arms downstream). Skip for fixed ontologies or two-state enums.
 - Mark public structs with public fields `#[non_exhaustive]` when fields may
-  change — unless you want to support struct-update syntax
+  change, unless you want to support struct-update syntax
   (`..Default::default()`).
 - `#[must_use]` on functions whose return value is critical or must not be
   ignored (pure functions, getters). Types meant to be returned by such
@@ -265,10 +265,10 @@ reusability; avoid premature generalization.
 
 ## Getters and setters
 
-- `foo()` — getter returning `&T` (or `T` if `Copy`); `foo_mut()` — `&mut T`.
-- `take_foo()` — clears the field and returns the old value.
-- `set_foo(T)` — setter; `replace_foo(T)` — setter that returns the old value.
-- `with_foo(|foo| …)` / `with_mut_foo(…)` — closure accessors. Prefer these
+- `foo()`: getter returning `&T` (or `T` if `Copy`); `foo_mut()`: `&mut T`.
+- `take_foo()`: clears the field and returns the old value.
+- `set_foo(T)`: setter; `replace_foo(T)`: setter that returns the old value.
+- `with_foo(|foo| …)` / `with_mut_foo(…)`: closure accessors. Prefer these
   over returning guards (`MutexGuard`, `RefMut`) for interior-mutable fields.
 
 ## Macros
@@ -284,12 +284,12 @@ reusability; avoid premature generalization.
 
 ## Gotchas
 
-- Line width is 100 here, not 80 — don't carry over habits from other style
+- Line width is 100 here, not 80; don't carry over habits from other style
   guides.
 - Stable rustfmt warns and ignores nightly-only options (`imports_granularity`,
   `format_macro_matchers`, `group_imports`, …). Keep them out of
   `rustfmt.toml`; apply import granularity manually per the rule above.
-- NEVER add `#[allow(…)]`/`#![allow(…)]` just to make the Clippy loop pass —
+- NEVER add `#[allow(…)]`/`#![allow(…)]` just to make the Clippy loop pass:
   fix the code. An allow needs a comment explaining why the lint is wrong
   here.
 - Clippy pedantic flags things like `must_use_candidate` and

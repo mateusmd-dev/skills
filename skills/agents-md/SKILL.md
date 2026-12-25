@@ -77,10 +77,10 @@ a new one emerges, update it.
 The four sections above are the required core. Add these only when they earn
 their place:
 
-- **Project structure** — a short map of the directories an agent must know.
-- **PR & commit guidelines** — branch, commit message, and review rules.
-- **Security** — secrets handling and anything that must never be committed.
-- **Deployment** — how the project is shipped.
+- **Project structure**: a short map of the directories an agent must know.
+- **PR & commit guidelines**: branch, commit message, and review rules.
+- **Security**: secrets handling and anything that must never be committed.
+- **Deployment**: how the project is shipped.
 
 ## 3. Monorepos
 

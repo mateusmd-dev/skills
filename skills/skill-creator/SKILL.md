@@ -146,8 +146,8 @@ use pdf2image with pytesseract instead.
 ### Favor procedures over declarations
 
 Teach how to approach a class of problems, not the answer to one
-instance. Specific details are fine — output templates, constraints
-like "never output PII", tool-specific instructions — but the
+instance. Specific details are fine (output templates, constraints
+like "never output PII", tool-specific instructions), but the
 *approach* must generalize.
 
 ### High-value patterns
@@ -192,12 +192,12 @@ self-check), fix the issues, and repeat until validation passes.
 **Plan-validate-execute.** For batch or destructive operations:
 produce a structured intermediate plan, validate it against a source
 of truth, and only then execute. The validator must report specific
-errors ("Field 'signature_date' not found — available fields:
+errors ("Field 'signature_date' not found. Available fields:
 customer_name, order_total") so the agent can self-correct.
 
 **Bundled scripts.** When the agent independently reinvents the same
-logic every run — parsing a format, building a chart, validating
-output — write one tested script and bundle it in `scripts/`.
+logic every run (parsing a format, building a chart, validating
+output), write one tested script and bundle it in `scripts/`.
 
 ### The description field
 
@@ -238,7 +238,7 @@ Verify every item before finishing:
 ## Step 5: Refine with real execution
 
 The first draft usually needs refinement. Run the skill against real
-tasks and feed the results back — all of them, not just failures. Ask
+tasks and feed the results back: all of them, not just failures. Ask
 what triggered false positives, what was missed, what could be cut.
 
 Read agent execution traces, not just final outputs. Unproductive
