@@ -33,6 +33,8 @@ To understand the project's scope, read the [README](README.md) file.
     description are never advertised to models.
 - When adding, removing, or renaming a skill, update the Skills table in
   README.md.
+- Record notable changes in `CHANGELOG.md`: use the Keep a Changelog format
+  with Calendar Versioning, and add entries under the current release heading.
 
 ## Authoring skills
 
